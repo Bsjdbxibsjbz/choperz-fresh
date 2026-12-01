@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import {
-  Activity, AlertTriangle, ArrowDownRight, ArrowRight, ArrowUpRight,
+  Activity, AlertTriangle, ArrowRight, ArrowUpRight,
   BarChart3, Boxes, CalendarDays, ClipboardList, Package, RefreshCw,
   ShoppingBag, TrendingUp, Users, Warehouse,
 } from "lucide-react";
@@ -31,20 +31,6 @@ const money = (paise: number) =>
     currency: "INR",
     maximumFractionDigits: 0,
   }).format(paise / 100);
-
-function Sparkline({ values }: { values: number[] }) {
-  const max = Math.max(...values, 1);
-  const points = values.map((value, index) => {
-    const x = values.length <= 1 ? 50 : (index / (values.length - 1)) * 100;
-    const y = 34 - (value / max) * 28;
-    return `${x},${y}`;
-  }).join(" ");
-  return (
-    <svg viewBox="0 0 100 40" className="h-10 w-28 overflow-visible" aria-hidden="true">
-      <polyline points={points} fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
-}
 
 export default function AdminDashboard() {
   const { permissions, name, role } = useAdminSession() as ReturnType<typeof useAdminSession> & { name: string; role: string };
