@@ -25,11 +25,11 @@ export function CustomerAuthForm({ callbackUrl }: CustomerAuthFormProps) {
 
     try {
       if (mode === "signup") {
-        const phoneDigits = phoneNumber.replace(/\\D/g, "");
+        const phoneDigits = phoneNumber.replace(/\D/g, "");
         const normalizedPhone = phoneDigits.length === 10
           ? `+91${phoneDigits}`
           : `+${phoneDigits}`;
-        if (!/^\\+[1-9]\\d{7,14}$/.test(normalizedPhone)) {
+        if (!/^\+[1-9]\d{7,14}$/.test(normalizedPhone)) {
           setError("Enter a valid mobile number, including country code.");
           return;
         }
