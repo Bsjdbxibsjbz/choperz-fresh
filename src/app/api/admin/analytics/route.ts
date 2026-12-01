@@ -28,9 +28,9 @@ export async function GET(request: Request) {
   const now = new Date();
   const periodStart = new Date(now);
   periodStart.setUTCHours(0, 0, 0, 0);
-  periodStart.setDate(periodStart.getDate() - (days - 1));
+  periodStart.setUTCDate(periodStart.getUTCDate() - (days - 1));
   const previousStart = new Date(periodStart);
-  previousStart.setDate(previousStart.getDate() - days);
+  previousStart.setUTCDate(previousStart.getUTCDate() - days);
   const orderScope = access.roleName === "OUTLET_MANAGER"
     ? { outletId: access.outletId ?? "__unassigned__" }
     : {};
