@@ -15,7 +15,7 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
 
 async function AdminAccessGate({ children }: { children: ReactNode }) {
   const session = await auth.api.getSession({ headers: await headers() });
-  if (!session) redirect("/login?callbackUrl=%2Fadmin");
+  if (!session) redirect("/staff-login");
 
   const staff = await prisma.staffProfile.findUnique({
     where: { userId: session.user.id },
