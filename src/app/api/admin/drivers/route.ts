@@ -201,7 +201,6 @@ export async function GET(request: Request) {
 
       const canReceiveAssignment =
         accountActive &&
-        phoneVerified &&
         driver.availability === "AVAILABLE" &&
         activeAssignment === null;
 
