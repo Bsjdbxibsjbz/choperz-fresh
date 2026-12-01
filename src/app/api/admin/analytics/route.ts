@@ -27,7 +27,7 @@ export async function GET(request: Request) {
   const days = parsed.data.range === "30d" ? 30 : 7;
   const now = new Date();
   const periodStart = new Date(now);
-  periodStart.setHours(0, 0, 0, 0);
+  periodStart.setUTCHours(0, 0, 0, 0);
   periodStart.setDate(periodStart.getDate() - (days - 1));
   const previousStart = new Date(periodStart);
   previousStart.setDate(previousStart.getDate() - days);
@@ -88,10 +88,10 @@ export async function GET(request: Request) {
 
     const daily = Array.from({ length: days }, (_, index) => {
       const date = new Date(periodStart);
-      date.setDate(periodStart.getDate() + index);
+      date.setUTCDate(periodStart.getUTCDate() + index);
       return {
         date: date.toISOString().slice(0, 10),
-        label: date.toLocaleDateString("en-IN", { day: "numeric", month: "short" }),
+        label: date.toLocaleDateString("en-IN", { day: "numeric", month: "short", timeZone: "UTC" }),
         orderCount: 0,
         orderValuePaise: 0,
         paidRevenuePaise: 0,
