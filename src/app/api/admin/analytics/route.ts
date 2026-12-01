@@ -36,7 +36,7 @@ export async function GET(request: Request) {
     : {};
 
   try {
-    const [allOrderCount, allPaidRevenue, currentOrders, previousOrders, statusGroups, lowStockCount, lowStockItems] = await Promise.all([
+    const [allOrderCount, openOrderCount, allPaidRevenue, currentOrders, previousOrders, statusGroups, lowStockCount, lowStockItems] = await Promise.all([
       canOrders ? prisma.order.count({ where: orderScope }) : Promise.resolve(null),
       canOrders ? prisma.order.aggregate({
         where: { ...orderScope, paymentStatus: "PAID" },
@@ -113,7 +113,7 @@ export async function GET(request: Request) {
       permissions: { orders: canOrders, inventory: canInventory },
       orders: canOrders ? {
         total: allOrderCount ?? 0,
-        open: currentOrders.filter((order) => !["delivered", "cancelled"].includes(order.status)).length,
+        open: openOrderCount ?? 0,
         periodCount: currentOrders.length,
         paidRevenueAllTimePaise: allPaidRevenue?._sum.totalPaise ?? 0,
         paidRevenuePeriodPaise: currentPaidRevenue,
