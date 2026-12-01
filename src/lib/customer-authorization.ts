@@ -1,4 +1,3 @@
-
 import "server-only";
 
 import { headers } from "next/headers";
@@ -7,7 +6,7 @@ import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 
 export async function requireCustomer() {
-  // Check the current Better Auth session.
+  // A valid Better Auth session is required for every customer API.
   const session = await auth.api.getSession({
     headers: await headers(),
   });
@@ -16,11 +15,13 @@ export async function requireCustomer() {
     return {
       authorized: false,
       status: 401,
-      message: "Please log in with your mobile number.",
+      message: "Please sign in to continue.",
     } as const;
   }
 
-  // Verify the account directly against the database.
+  // Confirm that the signed-in account is a customer with a contact number.
+  // Phone verification is intentionally not required: authentication is now
+  // password-based, and the phone number is retained as contact information.
   const user = await prisma.user.findUnique({
     where: {
       id: session.user.id,
@@ -29,21 +30,14 @@ export async function requireCustomer() {
       id: true,
       kind: true,
       phoneNumber: true,
-      phoneNumberVerified: true,
     },
   });
 
-  // Only verified customer accounts may use customer APIs.
-  if (
-    !user ||
-    user.kind !== "CUSTOMER" ||
-    !user.phoneNumber ||
-    user.phoneNumberVerified !== true
-  ) {
+  if (!user || user.kind !== "CUSTOMER" || !user.phoneNumber) {
     return {
       authorized: false,
       status: 403,
-      message: "A verified customer account is required.",
+      message: "A customer account with a contact number is required.",
     } as const;
   }
 
