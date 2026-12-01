@@ -82,7 +82,7 @@ export default function AdminDashboard() {
     }
   }, [canOrders, range]);
 
-  useEffect(() => { void load(); }, [load]);
+  useEffect(() => { void Promise.resolve().then(load); }, [load]);
 
   const orderStats = analytics?.orders;
   const inventoryStats = analytics?.inventory;
