@@ -29,6 +29,7 @@ function isPrivateDevelopmentIPv4(hostname: string) {
 }
 
 export const auth = betterAuth({
+  baseURL: process.env.BETTER_AUTH_URL,
   trustedOrigins:
     process.env.NODE_ENV === "development"
       ? async (request) => {
@@ -58,7 +59,7 @@ export const auth = betterAuth({
 
           return defaultDevelopmentOrigins;
         }
-      : undefined,
+      : productionOrigins,
 
   database: prismaAdapter(prisma, {
     provider: "postgresql",
