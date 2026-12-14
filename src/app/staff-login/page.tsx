@@ -20,7 +20,7 @@ export default function AdminLoginPage() {
       const response = await fetch("/api/auth/sign-in-identifier", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ identifier, password, expectedKind: "STAFF" }),
+        body: JSON.stringify({ username: identifier.trim().toLowerCase(), password, expectedKind: "STAFF" }),
       });
       const result = await response.json().catch(() => ({}));
       if (!response.ok) {
@@ -49,12 +49,12 @@ export default function AdminLoginPage() {
           </div>
           <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#80C8B8]">Restricted access</p>
           <h1 className="mt-3 text-3xl font-bold tracking-tight">Admin workspace</h1>
-          <p className="mt-3 text-sm leading-6 text-white/60">Sign in with your staff username, mobile number or email and password.</p>
+          <p className="mt-3 text-sm leading-6 text-white/60">Sign in with your staff username and password.</p>
 
           <form onSubmit={handleSubmit} className="mt-8 space-y-5">
             <div>
-              <label htmlFor="admin-identifier" className="mb-2 block text-sm font-semibold text-white/85">Username, mobile number or email</label>
-              <input id="admin-identifier" autoComplete="username" required value={identifier} onChange={(event) => setIdentifier(event.target.value)} placeholder="Enter your staff login" className="h-14 w-full rounded-xl border border-white/15 bg-[#0B2029] px-4 text-white outline-none placeholder:text-white/30 focus:border-[#70BBA9] focus:ring-2 focus:ring-[#70BBA9]/15" />
+              <label htmlFor="admin-identifier" className="mb-2 block text-sm font-semibold text-white/85">Username</label>
+              <input id="admin-identifier" autoComplete="username" required value={identifier} onChange={(event) => setIdentifier(event.target.value)} placeholder="Enter your staff username" className="h-14 w-full rounded-xl border border-white/15 bg-[#0B2029] px-4 text-white outline-none placeholder:text-white/30 focus:border-[#70BBA9] focus:ring-2 focus:ring-[#70BBA9]/15" />
             </div>
             <div>
               <label htmlFor="admin-password" className="mb-2 block text-sm font-semibold text-white/85">Password</label>
