@@ -145,7 +145,6 @@ export async function GET(request: Request) {
                   id: true,
                   name: true,
                   phoneNumber: true,
-                  phoneNumberVerified: true,
                   createdAt: true,
                 },
               },
@@ -196,9 +195,6 @@ export async function GET(request: Request) {
 
       const accountActive = driver.staffProfile.isActive;
 
-      const phoneVerified =
-        driver.staffProfile.user.phoneNumberVerified === true;
-
       const canReceiveAssignment =
         accountActive &&
         driver.availability === "AVAILABLE" &&
@@ -214,7 +210,6 @@ export async function GET(request: Request) {
           staffProfileId: driver.staffProfile.id,
           name: driver.staffProfile.user.name,
           phoneNumber: driver.staffProfile.user.phoneNumber,
-          phoneNumberVerified: phoneVerified,
           isActive: accountActive,
           joinedAt: driver.staffProfile.user.createdAt,
         },
