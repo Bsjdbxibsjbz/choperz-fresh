@@ -56,7 +56,7 @@ export function CustomerAuthForm({ callbackUrl }: CustomerAuthFormProps) {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          identifier: username.trim(),
+          username: username.trim().toLowerCase(),
           password,
           expectedKind: "CUSTOMER",
         }),
@@ -121,7 +121,7 @@ export function CustomerAuthForm({ callbackUrl }: CustomerAuthFormProps) {
             </h2>
             <p className="mt-3 text-sm leading-6 text-[#64746F]">
               {mode === "signin"
-                ? "Sign in with your username, mobile number or email and password."
+                ? "Sign in with your username and password."
                 : "Create your Choperz account with your contact details and a password."}
             </p>
           </div>
@@ -141,7 +141,7 @@ export function CustomerAuthForm({ callbackUrl }: CustomerAuthFormProps) {
               </>
             )}
             {mode === "signin" && (
-              <Field id="identifier" label="Username, mobile number or email" value={username} onChange={setUsername} placeholder="Enter username, phone or email" autoComplete="username" />
+              <Field id="identifier" label="Username" value={username} onChange={setUsername} placeholder="Enter your username" autoComplete="username" />
             )}
             <div>
               <label htmlFor="password" className="mb-2 block text-sm font-semibold text-[#102D38]">Password</label>
