@@ -2,11 +2,12 @@
 
 import { useState, type FormEvent } from "react";
 import Link from "next/link";
-import { ArrowRight, Loader2, ShieldCheck } from "lucide-react";
+import { ArrowRight, Eye, EyeOff, Loader2, ShieldCheck } from "lucide-react";
 
 export default function AdminLoginPage() {
   const [identifier, setIdentifier] = useState("");
   const [password, setPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -58,7 +59,12 @@ export default function AdminLoginPage() {
             </div>
             <div>
               <label htmlFor="admin-password" className="mb-2 block text-sm font-semibold text-white/85">Password</label>
-              <input id="admin-password" type="password" autoComplete="current-password" minLength={8} required value={password} onChange={(event) => setPassword(event.target.value)} placeholder="Your password" className="h-14 w-full rounded-xl border border-white/15 bg-[#0B2029] px-4 text-white outline-none placeholder:text-white/30 focus:border-[#70BBA9] focus:ring-2 focus:ring-[#70BBA9]/15" />
+              <div className="relative">
+                <input id="admin-password" type={showPassword ? "text" : "password"} autoComplete="current-password" minLength={8} required value={password} onChange={(event) => setPassword(event.target.value)} placeholder="Your password" className="h-14 w-full rounded-xl border border-white/15 bg-[#0B2029] px-4 pr-12 text-white outline-none placeholder:text-white/30 focus:border-[#70BBA9] focus:ring-2 focus:ring-[#70BBA9]/15" />
+                <button type="button" onClick={() => setShowPassword((visible) => !visible)} aria-label={showPassword ? "Hide password" : "Show password"} aria-pressed={showPassword} className="absolute inset-y-0 right-0 flex w-12 items-center justify-center rounded-r-xl text-white/60 transition hover:text-[#A8E0D1] focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#70BBA9]">
+                  {showPassword ? <EyeOff className="h-5 w-5" /> : <Eye className="h-5 w-5" />}
+                </button>
+              </div>
             </div>
             {error && <p role="alert" className="rounded-xl border border-red-400/20 bg-red-500/10 px-4 py-3 text-sm text-red-200">{error}</p>}
             <button type="submit" disabled={loading || !identifier.trim() || !password} className="flex h-14 w-full items-center justify-center gap-2 rounded-xl bg-[#168477] px-6 font-semibold text-white transition hover:bg-[#1B9A88] disabled:cursor-not-allowed disabled:opacity-50">
