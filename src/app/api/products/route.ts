@@ -96,8 +96,10 @@ export async function GET(request: Request) {
         : {}),
     };
 
-    // Fetch products and total count.
-    const [products, total] = await prisma.$transaction([
+    // Catalogue reads do not need a database transaction. Running these
+    // independent reads in a transaction adds connection pinning and can
+    // trigger avoidable pool timeouts under serverless request concurrency.
+    const [products, total] = await Promise.all([
       prisma.product.findMany({
         where,
         skip: (page - 1) * limit,
