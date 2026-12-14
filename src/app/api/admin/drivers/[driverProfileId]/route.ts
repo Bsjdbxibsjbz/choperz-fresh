@@ -106,7 +106,6 @@ export async function PATCH(
                     id: true,
                     name: true,
                     phoneNumber: true,
-                    phoneNumberVerified: true,
                   },
                 },
               },
@@ -174,12 +173,6 @@ export async function PATCH(
             throw new Error("DRIVER_ACCOUNT_INACTIVE");
           }
 
-          if (
-            driver.staffProfile.user.phoneNumberVerified !== true
-          ) {
-            throw new Error("DRIVER_PHONE_NOT_VERIFIED");
-          }
-
           if (activeAssignment) {
             throw new Error("DRIVER_HAS_ACTIVE_ASSIGNMENT");
           }
@@ -243,8 +236,6 @@ export async function PATCH(
             id: driver.id,
             name: driver.staffProfile.user.name,
             phoneNumber: driver.staffProfile.user.phoneNumber,
-            phoneNumberVerified:
-              driver.staffProfile.user.phoneNumberVerified === true,
 
             isActive: nextIsActive,
             availability: nextAvailability,
@@ -288,11 +279,6 @@ export async function PATCH(
             "Activate the driver's account before making them available.",
         },
 
-        DRIVER_PHONE_NOT_VERIFIED: {
-          status: 409,
-          message:
-            "The driver must verify their mobile number before becoming available.",
-        },
       };
 
       const knownError = errors[error.message];
