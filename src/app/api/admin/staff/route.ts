@@ -110,7 +110,7 @@ export async function POST(request: Request) {
       return { ...user, staffProfileId: staffProfile.id, role: role.name, outletId: staffProfile.outletId, isActive: staffProfile.isActive, driverProfile };
     });
 
-    return NextResponse.json({ message: "Staff account created. They can sign in with their username, mobile number or email and password.", staff: result }, { status: 201 });
+    return NextResponse.json({ message: "Staff account created. They can sign in with their username and password.", staff: result }, { status: 201 });
   } catch (error) {
     console.error("Staff creation failed:", error);
     return NextResponse.json({ error: "Unable to create staff account." }, { status: 500 });
