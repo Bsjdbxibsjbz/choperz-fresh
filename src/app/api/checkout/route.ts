@@ -105,16 +105,11 @@ export async function POST(request: Request) {
             id: true,
             name: true,
             phoneNumber: true,
-            phoneNumberVerified: true,
           },
         });
 
-        if (
-          !user ||
-          !user.phoneNumber ||
-          user.phoneNumberVerified !== true
-        ) {
-          throw new Error("CUSTOMER_VERIFICATION_REQUIRED");
+        if (!user || !user.phoneNumber) {
+          throw new Error("CUSTOMER_CONTACT_REQUIRED");
         }
 
         // 5. Verify the saved delivery address belongs to customer.
@@ -484,7 +479,7 @@ export async function POST(request: Request) {
         string,
         { status: number; message: string }
       > = {
-        CUSTOMER_VERIFICATION_REQUIRED: {
+        CUSTOMER_CONTACT_REQUIRED: {
           status: 403,
           message: "Verified customer details are required.",
         },
