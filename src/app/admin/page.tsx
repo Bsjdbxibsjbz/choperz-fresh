@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import {
-  Activity, AlertTriangle, ArrowRight, ArrowUpRight, BarChart3,
+  Activity, AlertTriangle, ArrowRight, ArrowUpRight, BarChart3, Boxes, MapPin, Users,
   CalendarDays, CheckCircle2, ClipboardList, Package, RefreshCw,
   ShoppingBag, TrendingUp, Warehouse,
 } from "lucide-react";
@@ -184,9 +184,9 @@ export default function AdminDashboard() {
         <div className="mb-4 flex items-center justify-between"><div><h2 className="text-sm font-extrabold text-[#102D38]">Workspace shortcuts</h2><p className="mt-1 text-[10px] text-[#87958F]">Tools available to your role</p></div><ArrowUpRight size={17} className="text-[#9BA9A2]"/></div>
         <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
           {[
-            { href: "/admin/orders", label: "Order management", detail: "Review and dispatch orders", icon: ClipboardList, permission: "orders.read" },
-            { href: "/admin/inventory", label: "Inventory control", detail: "Stock, batches and movements", icon: Warehouse, permission: "inventory.read" },
-            { href: "/admin/catalogue", label: "Product catalogue", detail: "Products and availability", icon: Package, permission: "products.read" },
+            { href: "/admin/orders", label: "Order management", detail: "Review and dispatch orders", icon: ClipboardList, permission: "orders.read", superAdmin: false },
+            { href: "/admin/inventory", label: "Inventory control", detail: "Stock, batches and movements", icon: Warehouse, permission: "inventory.read", superAdmin: false },
+            { href: "/admin/catalogue", label: "Product catalogue", detail: "Products and availability", icon: Package, permission: "products.read", superAdmin: false },
             { href: "/admin/team", label: "People & drivers", detail: "Staff, roles and delivery team", icon: ShoppingBag, permission: "staff.manage" },
           ].filter((item) => permissions.includes(item.permission)).map((item) => { const Icon = item.icon; return <Link key={item.href} href={item.href} className="group rounded-xl border border-[#E6ECE8] p-4 transition hover:border-[#A6CEC0] hover:bg-[#F8FBF9]"><span className="flex size-9 items-center justify-center rounded-lg bg-[#E5F2EC] text-[#168477]"><Icon size={17}/></span><span className="mt-3 block text-xs font-bold text-[#203B42]">{item.label}</span><span className="mt-1 block text-[10px] leading-4 text-[#87958F]">{item.detail}</span></Link>; })}
         </div>
