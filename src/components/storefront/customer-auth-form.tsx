@@ -2,7 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 import Link from "next/link";
-import { ArrowRight, Loader2, LockKeyhole, UserRound } from "lucide-react";
+import { ArrowRight, Eye, EyeOff, Loader2, LockKeyhole, UserRound } from "lucide-react";
 import { authClient } from "@/lib/auth-client";
 
 type CustomerAuthFormProps = { callbackUrl: string };
@@ -14,6 +14,7 @@ export function CustomerAuthForm({ callbackUrl }: CustomerAuthFormProps) {
   const [phoneNumber, setPhoneNumber] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -145,7 +146,12 @@ export function CustomerAuthForm({ callbackUrl }: CustomerAuthFormProps) {
             )}
             <div>
               <label htmlFor="password" className="mb-2 block text-sm font-semibold text-[#102D38]">Password</label>
-              <input id="password" name="password" type="password" autoComplete={mode === "signin" ? "current-password" : "new-password"} minLength={8} maxLength={128} required value={password} onChange={(event) => setPassword(event.target.value)} placeholder="At least 8 characters" className="h-14 w-full rounded-xl border border-[#D7DFD9] bg-white px-4 text-base text-[#102D38] outline-none transition placeholder:text-[#A0AAA4] focus:border-[#168477] focus:ring-2 focus:ring-[#168477]/15" />
+              <div className="relative">
+                <input id="password" name="password" type={showPassword ? "text" : "password"} autoComplete={mode === "signin" ? "current-password" : "new-password"} minLength={8} maxLength={128} required value={password} onChange={(event) => setPassword(event.target.value)} placeholder="At least 8 characters" className="h-14 w-full rounded-xl border border-[#D7DFD9] bg-white px-4 pr-12 text-base text-[#102D38] outline-none transition placeholder:text-[#A0AAA4] focus:border-[#168477] focus:ring-2 focus:ring-[#168477]/15" />
+                <button type="button" onClick={() => setShowPassword((visible) => !visible)} aria-label={showPassword ? "Hide password" : "Show password"} aria-pressed={showPassword} className="absolute inset-y-0 right-0 flex w-12 items-center justify-center rounded-r-xl text-[#64746F] transition hover:text-[#168477] focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#168477]">
+                  {showPassword ? <EyeOff className="h-5 w-5" /> : <Eye className="h-5 w-5" />}
+                </button>
+              </div>
             </div>
 
             {error && <p role="alert" className="rounded-lg bg-red-50 px-4 py-3 text-sm text-red-600">{error}</p>}
