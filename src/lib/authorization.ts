@@ -133,11 +133,6 @@ export async function requireDriverPermissions(
           availability: true,
         },
       },
-      user: {
-        select: {
-          phoneNumberVerified: true,
-        },
-      },
     },
   });
 
@@ -146,14 +141,6 @@ export async function requireDriverPermissions(
       authorized: false as const,
       status: 403 as const,
       message: "Driver profile is not configured.",
-    };
-  }
-
-  if (staffProfile.user.phoneNumberVerified !== true) {
-    return {
-      authorized: false as const,
-      status: 403 as const,
-      message: "Driver mobile verification is required.",
     };
   }
 
