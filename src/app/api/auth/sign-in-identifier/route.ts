@@ -4,7 +4,7 @@ import { prisma } from "@/lib/prisma";
 import { auth } from "@/lib/auth";
 
 const schema = z.object({
-  identifier: z.string().trim().min(3).max(254),
+  username: z.string().trim().toLowerCase().regex(/^[a-z0-9_.-]{3,24}$/),
   password: z.string().min(8).max(128),
   expectedKind: z.enum(["CUSTOMER", "STAFF"]),
 });
@@ -19,32 +19,19 @@ export async function POST(request: Request) {
 
   const parsed = schema.safeParse(payload);
   if (!parsed.success) {
-    return NextResponse.json({ error: "Enter a valid login and password." }, { status: 400 });
+    return NextResponse.json({ error: "Enter a valid username and password." }, { status: 400 });
   }
 
-  const { identifier, password, expectedKind } = parsed.data;
-  const normalized = identifier.trim().toLowerCase();
-  const digits = identifier.replace(/\D/g, "");
-  const phoneCandidates = digits.length === 10
-    ? [`+91${digits}`]
-    : digits.length >= 11 && digits.length <= 15
-      ? [`+${digits}`]
-      : [];
+  const { username, password, expectedKind } = parsed.data;
 
   try {
-    const user = await prisma.user.findFirst({
-      where: {
-        OR: [
-          { email: normalized },
-          { username: normalized },
-          ...(phoneCandidates.length ? [{ phoneNumber: { in: phoneCandidates } }] : []),
-        ],
-      },
-      select: { id: true, email: true, kind: true },
+    const user = await prisma.user.findUnique({
+      where: { username },
+      select: { id: true, kind: true },
     });
 
     if (!user || user.kind !== expectedKind) {
-      return NextResponse.json({ error: "Invalid login details." }, { status: 401 });
+      return NextResponse.json({ error: "Invalid username or password." }, { status: 401 });
     }
 
     if (expectedKind === "STAFF") {
@@ -57,15 +44,13 @@ export async function POST(request: Request) {
       }
     }
 
-    const response = await auth.api.signInEmail({
-      body: { email: user.email, password, rememberMe: true },
+    return await auth.api.signInUsername({
+      body: { username, password, rememberMe: true },
       headers: request.headers,
       asResponse: true,
     });
-
-    return response;
   } catch (error) {
-    console.error("Identifier sign-in failed:", error);
-    return NextResponse.json({ error: "Invalid login details." }, { status: 401 });
+    console.error("Username sign-in failed:", error);
+    return NextResponse.json({ error: "Invalid username or password." }, { status: 401 });
   }
 }
