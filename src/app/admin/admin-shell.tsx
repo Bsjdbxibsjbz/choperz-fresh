@@ -6,7 +6,7 @@ import { createContext, useContext, useMemo, useState, type ReactNode } from "re
 import { authClient } from "@/lib/auth-client";
 import {
   Activity, Boxes, ClipboardList, LayoutDashboard, LogOut, MapPin,
-  Menu, Package, ShieldCheck, Users, Warehouse, ChevronRight, ExternalLink,
+  Menu, Package, ShieldCheck, Users, Warehouse, ChevronRight,
 } from "lucide-react";
 
 export type AdminSession = {
