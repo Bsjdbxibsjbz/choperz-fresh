@@ -6,7 +6,7 @@ import { createContext, useContext, useMemo, useState, type ReactNode } from "re
 import { authClient } from "@/lib/auth-client";
 import {
   Activity, Boxes, ClipboardList, LayoutDashboard, LogOut, MapPin,
-  Menu, Package, ShieldCheck, Users, Warehouse, ChevronRight,
+  Menu, Package, ShieldCheck, Users, Warehouse, ChevronRight, ExternalLink,
 } from "lucide-react";
 
 export type AdminSession = {
@@ -62,6 +62,8 @@ export function AdminShell({ children, ...session }: AdminSession & { children: 
     }
   }
 
+  const activeItem = visibleItems.find((item) => item.href === "/admin" ? pathname === item.href : pathname === item.href || pathname.startsWith(item.href + "/"));
+
   const sidebar = (
     <div className="flex h-full flex-col">
       <Link href="/admin" className="flex h-[78px] items-center gap-3 border-b border-white/10 px-6">
@@ -100,7 +102,7 @@ export function AdminShell({ children, ...session }: AdminSession & { children: 
           <header className="sticky top-0 z-40 flex h-[72px] items-center justify-between border-b border-[#DCE4DE] bg-white/90 px-4 backdrop-blur-xl sm:px-7 lg:px-10">
             <div className="flex items-center gap-3">
               <button onClick={() => setMobileOpen(true)} className="flex size-10 items-center justify-center rounded-xl border border-[#DCE4DE] lg:hidden" aria-label="Open navigation"><Menu size={19}/></button>
-              <div><p className="text-[9px] font-bold uppercase tracking-[.2em] text-[#168477]">Choperz Fresh</p><p className="mt-0.5 text-sm font-bold text-[#102D38]">Operations workspace</p></div>
+              <div><p className="text-[9px] font-bold uppercase tracking-[.2em] text-[#168477]">Workspace / {activeItem?.label ?? "Overview"}</p><p className="mt-0.5 text-sm font-bold text-[#102D38]">{activeItem?.label ?? "Overview"}</p></div>
             </div>
             <div className="flex items-center gap-3">
               <div className="hidden text-right sm:block"><p className="text-xs font-bold">{session.name}</p><p className="mt-0.5 text-[10px] text-[#758680]">{session.role.replaceAll("_", " ")}</p></div>
