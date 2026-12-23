@@ -170,6 +170,15 @@ export function StorefrontHeader() {
             </Link>
           </div>
 
+          {/* Mobile cart shortcut */}
+          <Link
+            href="/cart"
+            aria-label="Open shopping cart"
+            className="ml-auto mr-1 inline-flex size-11 items-center justify-center rounded-full bg-[#102D38] text-white transition-colors hover:bg-[#168477] md:hidden"
+          >
+            <ShoppingBag className="size-[18px]" strokeWidth={1.8} />
+          </Link>
+
           {/* Mobile menu toggle */}
           <button
             type="button"
