@@ -35,7 +35,7 @@ type Product = {
   englishName: string | null;
   description: string | null;
   storageInstructions: string | null;
-  stockStatus: "IN_STOCK" | "OUT_OF_STOCK";
+  stockStatus: "IN_STOCK" | "OUT_OF_STOCK" | "STOCK_PENDING";
   category: {
     slug: string;
     name: string;
@@ -136,6 +136,7 @@ function CatalogueProductCard({
   );
 
   const inStock = product.stockStatus === "IN_STOCK";
+  const stockPending = product.stockStatus === "STOCK_PENDING";
   const chicken = isChicken(product);
 
   const imageUrl = product.images[0]?.url || (
@@ -233,6 +234,10 @@ function CatalogueProductCard({
             <span className="inline-flex items-center gap-1.5 rounded-full bg-[#DCECE5] px-3 py-1.5 text-[10px] font-bold text-[#102D38]">
               <span className="size-1.5 rounded-full bg-[#168477]" />
               AVAILABLE
+            </span>
+          ) : stockPending ? (
+            <span className="rounded-full bg-[#F6F3EA] px-3 py-1.5 text-[10px] font-bold text-[#60717A]">
+              STOCK BEING UPDATED
             </span>
           ) : (
             <span className="rounded-full bg-[#102D38]/85 px-3 py-1.5 text-[10px] font-bold text-white backdrop-blur-md">
@@ -365,6 +370,10 @@ function CatalogueProductCard({
                   <Check className="size-4" />
                   Added
                 </>
+              ) : stockPending ? (
+                "Stock pending"
+              ) : !inStock ? (
+                "Sold out"
               ) : (
                 <>
                   <ShoppingBag className="size-4" />
