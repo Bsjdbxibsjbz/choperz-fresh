@@ -183,7 +183,12 @@ export async function GET(request: Request) {
           select: { productId: true, onHandGrams: true },
         })
       : [];
-    const stockedProductIds = new Set(inventoryRows.filter((row) => row.onHandGrams > 0).map((row) => row.productId));
+    const recordedInventoryProductIds = new Set(inventoryRows.map((row) => row.productId));
+    const stockedProductIds = new Set(
+      inventoryRows
+        .filter((row) => row.onHandGrams > 0)
+        .map((row) => row.productId)
+    );
 
     // Hide demo prices and unverified nutrition.
     const result = products.map((product) => ({
@@ -197,7 +202,12 @@ export async function GET(request: Request) {
 
       isPlaceholder: product.isPlaceholder,
       isSourceVerified: product.isSourceVerified,
-      stockStatus: stockedProductIds.has(product.id) ? "IN_STOCK" : "OUT_OF_STOCK",
+      // Missing inventory is unknown, not proof of zero stock.
+      stockStatus: stockedProductIds.has(product.id)
+        ? "IN_STOCK"
+        : recordedInventoryProductIds.has(product.id)
+          ? "OUT_OF_STOCK"
+          : "STOCK_PENDING",
 
       category: product.category,
 
